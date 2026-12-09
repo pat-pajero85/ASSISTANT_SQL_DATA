@@ -36,6 +36,7 @@ class Resultat:
     message: str = ""
     duree_ms: int = 0
     tokens: int = 0
+    modele: str = ""
 
 
 def _demander_avec_secours(prompt, client, modele):
@@ -74,6 +75,7 @@ def repondre(question: str, client, modele: str, chemin_db: Path,
         except errors.APIError:
             return fin("erreur", MESSAGES["api"])
         res.tokens += rep.tokens_entree + rep.tokens_sortie
+        res.modele = rep.modele
         res.explication = rep.explication
         if rep.statut == "hors_perimetre":
             res.sql = ""

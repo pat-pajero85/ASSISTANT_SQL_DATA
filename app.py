@@ -121,7 +121,7 @@ def _afficher(res: Resultat):
         with st.expander("Requête SQL", expanded=True):
             st.code(res.sql, language="sql")
     if res.tokens:
-        st.caption(f"Réponse en {res.duree_ms / 1000:.1f} s · {res.tokens} tokens")
+        st.caption(f"Réponse en {res.duree_ms / 1000:.1f} s · {res.tokens} tokens · {res.modele}")
 
 
 if st.session_state["resultat"] is not None:

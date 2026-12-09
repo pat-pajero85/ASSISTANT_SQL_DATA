@@ -81,7 +81,8 @@ def evaluer(questions: list[dict], client, modele: str, avec_exemples: bool,
             res = repondre(q["question"], client, modele, config.BASE, avec_exemples)
         lignes.append({"id": q["id"], "theme": q["theme"], "question": q["question"],
                        "juste": _juste(q, res), "statut": res.statut, "sql": res.sql,
-                       "duree_ms": res.duree_ms, "tokens": res.tokens})
+                       "duree_ms": res.duree_ms, "tokens": res.tokens,
+                       "modele_utilise": res.modele})
         if pause_s:
             time.sleep(pause_s)
     return pd.DataFrame(lignes)

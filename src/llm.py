@@ -40,6 +40,7 @@ class ReponseLLM:
     tokens_entree: int
     tokens_sortie: int
     duree_ms: int
+    modele: str = ""
 
 
 class QuotaEpuise(Exception):
@@ -109,7 +110,7 @@ def demander(prompt: str, client, modele: str) -> ReponseLLM:
     return ReponseLLM(statut=d["statut"], sql=d["sql"] or "", explication=d["explication"] or "",
                       tokens_entree=getattr(usage, "prompt_token_count", 0) or 0,
                       tokens_sortie=getattr(usage, "candidates_token_count", 0) or 0,
-                      duree_ms=int((time.monotonic() - debut) * 1000))
+                      duree_ms=int((time.monotonic() - debut) * 1000), modele=modele)
 
 
 def creer_client(cle: str):

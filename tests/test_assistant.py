@@ -77,3 +77,9 @@ def test_tous_indisponibles(monkeypatch):
     monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
     r = repondre(Q, FauxClient([_serveur(), _serveur()]), "principal", config.BASE)
     assert r.statut == "indisponible" and r.message
+
+
+def test_modele_utilise_renseigne(monkeypatch):
+    monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
+    r = repondre(Q, FauxClient([_serveur(), ok("SELECT etiquette FROM valeur_verte")]), "principal", config.BASE)
+    assert r.modele == "secours"
