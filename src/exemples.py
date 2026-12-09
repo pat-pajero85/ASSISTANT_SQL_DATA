@@ -1,0 +1,25 @@
+"""Exemples question → SQL montrés au modèle (différents des questions d'évaluation)."""
+
+EXEMPLES = [
+    {"question": "Quelle est la prime d'un appartement classé C ?",
+     "sql": "SELECT etiquette, effet_pct, ic_bas_pct, ic_haut_pct FROM valeur_verte WHERE type_bien = 'Appartement' AND etiquette = 'C'",
+     "explication": "Je lis l'écart de prix des appartements classés C par rapport à la classe D, avec sa marge d'incertitude."},
+    {"question": "Dans quel département la décote d'une maison F est-elle la plus forte ?",
+     "sql": "SELECT nom_departement, effet_pct FROM valeur_verte_departement WHERE type_bien = 'Maison' AND etiquette = 'F' AND affiche = 1 ORDER BY effet_pct ASC LIMIT 1",
+     "explication": "Je compare la décote des maisons F entre départements et je garde la plus négative."},
+    {"question": "Quelles communes de Vendée ont plus de 25 % de passoires ?",
+     "sql": "SELECT nom_commune, part_fg_pct, n_dpe FROM communes_dpe WHERE code_departement = '85' AND part_fg_pct > 25 ORDER BY part_fg_pct DESC",
+     "explication": "Je filtre les communes vendéennes dont plus d'un quart des DPE sont classés F ou G, de la plus touchée à la moins touchée."},
+    {"question": "Combien d'offres de data engineer y a-t-il en Pays de la Loire ?",
+     "sql": "SELECT metier, offres_12m_pdl FROM metiers_data WHERE metier = 'Data engineer'",
+     "explication": "Je lis le nombre d'offres de data engineer sur les 12 derniers mois dans la région."},
+    {"question": "Comment évoluent les offres data en France depuis 2024 ?",
+     "sql": "SELECT periode, offres_data, indice_offres_data FROM evolution_offres WHERE territoire = 'FMO' AND periode >= '2024T1' ORDER BY periode",
+     "explication": "Je suis trimestre par trimestre les offres data en France métropolitaine depuis début 2024."},
+    {"question": "Quelles compétences du métier de data scientist me manquent ?",
+     "sql": "SELECT competence FROM competences_metiers WHERE metier = 'Data scientist' AND couvert = 'Non'",
+     "explication": "Je liste les compétences du métier de data scientist qui ne sont pas couvertes par mon profil."},
+    {"question": "Quel est le taux de rapprochement en Sarthe ?",
+     "sql": "SELECT nom_departement, taux_pct FROM rapprochement WHERE code_departement = '72'",
+     "explication": "Je lis la part des ventes sarthoises reliées à leur DPE."},
+]

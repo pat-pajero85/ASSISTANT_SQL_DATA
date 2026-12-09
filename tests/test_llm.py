@@ -1,0 +1,54 @@
+import pytest
+from google.genai import errors
+
+from src.exemples import EXEMPLES
+from src.llm import QuotaEpuise, ReponseInvalide, construire_prompt, demander
+from tests.faux_client import FauxClient, ok
+
+
+def test_reponse_valide():
+    c = FauxClient([ok("SELECT 1", "Un test.")])
+    r = demander("prompt", c, "m")
+    assert (r.statut, r.sql, r.explication) == ("ok", "SELECT 1", "Un test.")
+    assert (r.tokens_entree, r.tokens_sortie) == (100, 20) and r.duree_ms >= 0
+
+
+def test_bloc_json_markdown():
+    c = FauxClient(['```json\n{"statut": "hors_perimetre", "sql": "", "explication": "Hors sujet."}\n```'])
+    assert demander("p", c, "m").statut == "hors_perimetre"
+
+
+@pytest.mark.parametrize("brut", ['{"statut": "ok"}', '{"statut": "peut-etre", "sql": "", "explication": ""}', "pas du json"])
+def test_reponse_invalide(brut):
+    with pytest.raises(ReponseInvalide):
+        demander("p", FauxClient([brut]), "m")
+
+
+def test_quota():
+    e = errors.ClientError(429, {"error": {"code": 429, "message": "quota", "status": "RESOURCE_EXHAUSTED"}})
+    with pytest.raises(QuotaEpuise):
+        demander("p", FauxClient([e]), "m")
+
+
+def test_prompt():
+    avec = construire_prompt("Ma question ?", "SCHEMA_X", "GLOSSAIRE_Y")
+    sans = construire_prompt("Ma question ?", "SCHEMA_X", "GLOSSAIRE_Y", avec_exemples=False)
+    for p in (avec, sans):
+        assert "SCHEMA_X" in p and "GLOSSAIRE_Y" in p and "Ma question ?" in p and "hors_perimetre" in p
+    assert EXEMPLES[0]["sql"] in avec and EXEMPLES[0]["sql"] not in sans
+    err = construire_prompt("Q", "S", "G", erreur_precedente="SELECT x -> no such column: x")
+    assert "no such column: x" in err
+
+
+def test_exemples():
+    assert 6 <= len(EXEMPLES) <= 8
+    assert all({"question", "sql", "explication"} <= set(e) for e in EXEMPLES)
+
+
+def test_exemples_executables():
+    from src import config
+    from src.dictionnaire import DESCRIPTIONS
+    from src.execution import executer
+    from src.garde_fous import valider_sql
+    for e in EXEMPLES:
+        assert len(executer(valider_sql(e["sql"], set(DESCRIPTIONS)), config.BASE)) > 0, e["question"]
