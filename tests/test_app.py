@@ -44,7 +44,7 @@ def test_cinq_questions_puis_refus():
 def test_quota_ne_decompte_pas():
     from google.genai import errors
     e = errors.ClientError(429, {"error": {"code": 429, "message": "q", "status": "RESOURCE_EXHAUSTED"}})
-    at = _app(FauxClient([e, ok(SQL_OK)]))
+    at = _app(FauxClient([e] * 4 + [ok(SQL_OK)]))  # modèle principal + 3 secours épuisés
     at = _demander(at, "Q1")
     assert at.session_state["questions_posees"] == 0
     at = _demander(at, "Q2")

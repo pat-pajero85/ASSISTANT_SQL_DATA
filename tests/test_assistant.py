@@ -40,7 +40,8 @@ def test_hors_perimetre():
     assert r.statut == "hors_perimetre" and r.donnees is None and "Pays de la Loire" in r.explication
 
 
-def test_quota():
+def test_quota(monkeypatch):
+    monkeypatch.setattr(config, "MODELES_SECOURS", [])
     e = errors.ClientError(429, {"error": {"code": 429, "message": "q", "status": "RESOURCE_EXHAUSTED"}})
     r, _ = _rep([e])
     assert r.statut == "quota" and r.message
