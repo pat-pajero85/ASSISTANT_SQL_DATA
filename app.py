@@ -56,7 +56,7 @@ modele = st.session_state.get("modele", config.MODELE_DEFAUT)
 st.markdown("**Questions suggérées** · réponse immédiate")
 colonnes = st.columns(3)
 for i, s in enumerate(SUGGESTIONS):
-    if colonnes[i % 3].button(s["question"], key=f"suggestion_{i}", use_container_width=True):
+    if colonnes[i % 3].button(s["question"], key=f"suggestion_{i}", width="stretch"):
         st.session_state["resultat"] = repondre_suggestion(i, config.BASE)
 
 # ---- Question libre
@@ -66,7 +66,7 @@ c1, c2 = st.columns([5, 1])
 question = c1.text_input("Votre question", key="question", label_visibility="collapsed",
                          placeholder="Ex. : Quelle est la décote d'un appartement classé F ?",
                          disabled=client is None)
-demander = c2.button("Demander", key="demander", type="primary", use_container_width=True,
+demander = c2.button("Demander", key="demander", type="primary", width="stretch",
                      disabled=client is None)
 if client is None:
     st.warning("Questions libres indisponibles pour le moment (IA non configurée). Les questions suggérées fonctionnent.")
@@ -92,7 +92,7 @@ def _graphique(df, choix):
             x=alt.X(f"{choix['x']}:N", sort=None, title=None),
             y=alt.Y(f"{choix['y']}:Q", title=choix["y"]),
             color=alt.condition(alt.datum[choix["y"]] < 0, alt.value("#D7221F"), alt.value("#009C6D")))
-    st.altair_chart(g, use_container_width=True)
+    st.altair_chart(g, width="stretch")
 
 
 def _afficher(res: Resultat):
@@ -108,9 +108,9 @@ def _afficher(res: Resultat):
                 g, t = st.columns([3, 2])
                 with g:
                     _graphique(res.donnees, choix)
-                t.dataframe(res.donnees, hide_index=True, use_container_width=True)
+                t.dataframe(res.donnees, hide_index=True, width="stretch")
             else:
-                st.dataframe(res.donnees, hide_index=True, use_container_width=True)
+                st.dataframe(res.donnees, hide_index=True, width="stretch")
     elif res.statut == "hors_perimetre":
         st.info(res.explication or "Cette question sort du périmètre de mes données.")
     elif res.statut == "refusee":
