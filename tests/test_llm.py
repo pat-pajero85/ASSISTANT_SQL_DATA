@@ -72,3 +72,7 @@ def test_reflexion_reduite_puis_repli():
     c = FauxClient([refus, ok("SELECT 1")])
     assert demander("p", c, "m").sql == "SELECT 1"
     assert c.configs[1].thinking_config is None
+
+
+def test_prompt_privilegie_indicateurs():
+    assert "indicateurs_emploi" in construire_prompt("Q", "S", "G")

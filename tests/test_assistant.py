@@ -83,3 +83,10 @@ def test_modele_utilise_renseigne(monkeypatch):
     monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
     r = repondre(Q, FauxClient([_serveur(), ok("SELECT etiquette FROM valeur_verte")]), "principal", config.BASE)
     assert r.modele == "secours"
+
+
+def test_quota_bascule_sur_secours(monkeypatch):
+    monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
+    q = errors.ClientError(429, {"error": {"code": 429, "message": "q", "status": "RESOURCE_EXHAUSTED"}})
+    r = repondre(Q, FauxClient([q, ok("SELECT etiquette FROM valeur_verte")]), "principal", config.BASE)
+    assert r.statut == "ok" and r.modele == "secours"

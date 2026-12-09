@@ -40,12 +40,13 @@ class Resultat:
 
 
 def _demander_avec_secours(prompt, client, modele):
-    """Essaie le modèle principal puis les modèles de secours s'il est saturé."""
+    """Essaie le modèle principal puis les modèles de secours s'il est saturé
+    ou si son quota gratuit est épuisé (les quotas sont propres à chaque modèle)."""
     modeles = [modele] + [m for m in config.MODELES_SECOURS if m != modele]
     for i, m in enumerate(modeles):
         try:
             return demander(prompt, client, m)
-        except ServiceIndisponible:
+        except (ServiceIndisponible, QuotaEpuise):
             if i == len(modeles) - 1:
                 raise
 

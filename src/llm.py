@@ -29,6 +29,7 @@ Règles :
 - Ne modifie jamais les données. N'invente ni table ni colonne.
 - Les codes de département sont du texte ('44', '49', '53', '72', '85').
 - Pour les écarts de prix, ne garde que les lignes publiables (affiche = 1) sauf si la question demande l'effectif.
+- Pour un chiffre clé déjà calculé (total régional d'offres, évolution en %, part de CDI, part de passoires de la région, valeur verte globale…), lis d'abord les tables indicateurs_emploi ou indicateurs_valeur_verte plutôt que de le recalculer.
 - Sélectionne des colonnes lisibles (noms plutôt que codes) et trie les résultats de façon utile."""
 
 
