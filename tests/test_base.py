@@ -1,0 +1,27 @@
+import sqlite3
+
+from src import config
+from src.base import TABLES_SOURCES, construire_base
+
+
+def test_construire_base(tmp_path):
+    cible = tmp_path / "p.db"
+    comptes = construire_base(config.SOURCES, cible)
+    assert len(comptes) == 11 and all(n > 0 for n in comptes.values())
+    with sqlite3.connect(cible) as con:
+        tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        assert tables == set(TABLES_SOURCES)
+        g = con.execute("SELECT effet_pct FROM valeur_verte WHERE type_bien='Maison' AND etiquette='G'").fetchone()
+        assert g[0] == -19.5
+        assert con.execute("SELECT COUNT(*) FROM metiers_data WHERE metier='Data analyst'").fetchone()[0] == 1
+
+
+def test_noms_departements(tmp_path):
+    cible = tmp_path / "p.db"
+    construire_base(config.SOURCES, cible)
+    with sqlite3.connect(cible) as con:
+        for t in ("valeur_verte_departement", "rapprochement", "offres_par_departement", "departements_dpe"):
+            cols = [c[1] for c in con.execute(f"PRAGMA table_info({t})")]
+            assert "nom_departement" in cols and "code_departement" in cols, t
+        assert con.execute("SELECT nom_departement FROM rapprochement WHERE code_departement='Total'").fetchone()[0] == "Pays de la Loire"
+        assert con.execute("SELECT typeof(code_departement) FROM valeur_verte_departement LIMIT 1").fetchone()[0] == "text"

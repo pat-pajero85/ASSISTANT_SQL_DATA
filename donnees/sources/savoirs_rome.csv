@@ -1,0 +1,146 @@
+﻿activite;metier;libelle;couvert;dans_mon_profil
+M1419;Data analyst;Programmation en Python;Oui;Python
+M1419;Data analyst;Logiciels de gestion de base de données;Oui;SQL / bases de données
+M1419;Data analyst;Big data Analytics;Oui;Big data (Spark, Hadoop, BigQuery)
+M1419;Data analyst;Statistiques appliquées;Oui;Statistiques
+M1419;Data analyst;Econométrie;Oui;Statistiques
+M1419;Data analyst;Planification média;Non;
+M1419;Data analyst;Conception de tableaux de bord de gestion;Oui;Power BI / BI / tableaux de bord
+M1419;Data analyst;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1419;Data analyst;Analyse de données client;Oui;Analyse de données
+M1419;Data analyst;Machine Learning;Oui;Machine learning / IA
+M1419;Data analyst;MySQL;Oui;SQL / bases de données
+M1419;Data analyst;Principes de rédaction du plan média;Non;
+M1419;Data analyst;Analyse de données programmatiques;Oui;Analyse de données
+M1419;Data analyst;Analyse de données opérationnelles;Oui;Analyse de données
+M1419;Data analyst;Utilisation de logiciels d'analyse statistique;Oui;Statistiques
+M1851;Analyste décisionnel - BI;Planification stratégique;Non;
+M1851;Analyste décisionnel - BI;Analyse prédictive;Oui;Machine learning / IA
+M1851;Analyste décisionnel - BI;Systèmes de gestion de base de données;Oui;SQL / bases de données
+M1851;Analyste décisionnel - BI;Conformité réglementaire;Non;
+M1851;Analyste décisionnel - BI;Développement de tableaux de bord;Oui;Power BI / BI / tableaux de bord
+M1851;Analyste décisionnel - BI;Gestion de la performance d'entreprise;Non;
+M1851;Analyste décisionnel - BI;Intelligence artificielle;Oui;Machine learning / IA
+M1851;Analyste décisionnel - BI;Application des méthodes de machine learning dans BI;Oui;Machine learning / IA
+M1851;Analyste décisionnel - BI;Principes d'optimisation des coûts;Non;
+M1851;Analyste décisionnel - BI;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1851;Analyste décisionnel - BI;Analyse de données expérimentales;Oui;Analyse de données
+M1824;Développeur décisionnel - BI;Langages de programmation informatique;Oui;Python
+M1824;Développeur décisionnel - BI;Modélisation informatique;Non;
+M1824;Développeur décisionnel - BI;Application des méthodes de machine learning dans BI;Oui;Machine learning / IA
+M1824;Développeur décisionnel - BI;Programmation logicielle;Non;
+M1824;Développeur décisionnel - BI;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1824;Développeur décisionnel - BI;Méthode AGILE;Oui;Méthode agile
+M1824;Développeur décisionnel - BI;HTML;Non;
+M1824;Développeur décisionnel - BI;Programmation en Python;Oui;Python
+M1824;Développeur décisionnel - BI;Documentation technique des équipements;Non;
+M1824;Développeur décisionnel - BI;Règlement Général européen sur la Protection des Données (RGPD);Non;
+M1824;Développeur décisionnel - BI;Systèmes automatisés;Non;
+M1824;Développeur décisionnel - BI;Analyse des besoins des utilisateurs pour les solutions BI;Non;
+M1824;Développeur décisionnel - BI;Développement de scripts pour l'automatisation des processus;Oui;Préparation et intégration de données (ETL, Airflow)
+M1824;Développeur décisionnel - BI;Systèmes d'exploitation informatique;Non;
+M1824;Développeur décisionnel - BI;Java;Non;
+M1824;Développeur décisionnel - BI;Intégration de données provenant de diverses sources;Oui;Préparation et intégration de données (ETL, Airflow)
+M1824;Développeur décisionnel - BI;Optimisation de la performance des systèmes BI;Non;
+M1824;Développeur décisionnel - BI;Maintenance et mise à jour des solutions BI existantes;Non;
+M1824;Développeur décisionnel - BI;Techniques d'exploration de données (data mining);Oui;Machine learning / IA
+M1824;Développeur décisionnel - BI;Analyse de données expérimentales;Oui;Analyse de données
+M1872;Consultant décisionnel - BI;Logiciels de gestion de base de données;Oui;SQL / bases de données
+M1872;Consultant décisionnel - BI;Modélisation informatique;Non;
+M1872;Consultant décisionnel - BI;Visualisation de données;Oui;Data visualisation
+M1872;Consultant décisionnel - BI;Optimisation des processus décisionnels;Oui;Power BI / BI / tableaux de bord
+M1872;Consultant décisionnel - BI;Systèmes de gestion de base de données;Oui;SQL / bases de données
+M1872;Consultant décisionnel - BI;Gestion de projets décisionnels;Oui;Power BI / BI / tableaux de bord
+M1872;Consultant décisionnel - BI;Intégration de données;Oui;Préparation et intégration de données (ETL, Airflow)
+M1872;Consultant décisionnel - BI;Leadership en gestion de projet;Non;
+M1872;Consultant décisionnel - BI;Méthodes d'analyse (systémique, fonctionnelle, de risques, ...);Non;
+M1872;Consultant décisionnel - BI;Intelligence artificielle;Oui;Machine learning / IA
+M1872;Consultant décisionnel - BI;Application des méthodes de machine learning dans BI;Oui;Machine learning / IA
+M1872;Consultant décisionnel - BI;Méthodologie SAFe;Non;
+M1872;Consultant décisionnel - BI;Evaluation des besoins des utilisateurs;Non;
+M1872;Consultant décisionnel - BI;Veille technologique en BI;Non;
+M1872;Consultant décisionnel - BI;Support technique aux utilisateurs de BI;Non;
+M1872;Consultant décisionnel - BI;Documentation technique pour les systèmes BI;Non;
+M1872;Consultant décisionnel - BI;Analyse prédictive;Oui;Machine learning / IA
+M1872;Consultant décisionnel - BI;Progiciels de gestion intégrée d'entreprise (ERP);Non;
+M1872;Consultant décisionnel - BI;Optimisation de la performance des systèmes BI;Non;
+M1811;Data engineer;Anglais technique;Oui;Anglais
+M1811;Data engineer;Programmation en Python;Oui;Python
+M1811;Data engineer;Cryptologie;Non;
+M1811;Data engineer;Modélisation informatique;Non;
+M1811;Data engineer;Data engineer;Non;
+M1811;Data engineer;Modèle informatique client-serveur;Non;
+M1811;Data engineer;Maîtrise d'un outil de gestion de flux (Kafka, Flink…);Non;
+M1811;Data engineer;Intelligence artificielle;Oui;Machine learning / IA
+M1811;Data engineer;Programmation logicielle;Non;
+M1811;Data engineer;Technologies HADOOP;Oui;Big data (Spark, Hadoop, BigQuery)
+M1811;Data engineer;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1811;Data engineer;Gestion des risques (Risk Management);Non;
+M1811;Data engineer;Java;Non;
+M1811;Data engineer;Déploiement de services cloud (cloud computing);Non;
+M1811;Data engineer;Système d'exploitation Linux;Non;
+M1405;Data scientist;Gestion budgétaire;Non;
+M1405;Data scientist;Economie du développement durable;Non;
+M1405;Data scientist;Langages de programmation informatique;Oui;Python
+M1405;Data scientist;Big data Analytics;Oui;Big data (Spark, Hadoop, BigQuery)
+M1405;Data scientist;Méthodes de prospective;Non;
+M1405;Data scientist;Application des méthodes de machine learning dans BI;Oui;Machine learning / IA
+M1405;Data scientist;Technologies HADOOP;Oui;Big data (Spark, Hadoop, BigQuery)
+M1405;Data scientist;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1405;Data scientist;Langage C++;Non;
+M1405;Data scientist;Utilisation de logiciels d'analyse statistique;Oui;Statistiques
+M1405;Data scientist;Programmation en Python;Oui;Python
+M1405;Data scientist;Logiciels de gestion de base de données;Oui;SQL / bases de données
+M1405;Data scientist;Modélisation et simulation;Non;
+M1405;Data scientist;Data engineer;Non;
+M1405;Data scientist;Système de Gestion de Bases de Données (SGBD);Oui;SQL / bases de données
+M1405;Data scientist;Java;Non;
+M1405;Data scientist;Modélisation économique;Non;
+M1405;Data scientist;Modélisation statistique;Oui;Statistiques
+M1405;Data scientist;Système d'exploitation Unix;Non;
+M1405;Data scientist;Gestion de la relation client (CRM);Non;
+M1405;Data scientist;Système d'exploitation Windows;Non;
+M1405;Data scientist;Analyse de données expérimentales;Oui;Analyse de données
+M1414;Ingénieur statisticien;Visualisation de données;Oui;Data visualisation
+M1414;Ingénieur statisticien;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1414;Ingénieur statisticien;Analyse prédictive;Oui;Machine learning / IA
+M1414;Ingénieur statisticien;Analyse de la variance;Oui;Statistiques
+M1414;Ingénieur statisticien;Analyse de régression;Oui;Statistiques
+M1414;Ingénieur statisticien;Théorie des probabilités;Oui;Statistiques
+M1414;Ingénieur statisticien;Algorithmique;Non;
+M1414;Ingénieur statisticien;Analyse de l'audience cible;Non;
+M1414;Ingénieur statisticien;Planification d'expériences;Non;
+M1414;Ingénieur statisticien;Utilisation de logiciels d'analyse statistique;Oui;Statistiques
+M1414;Ingénieur statisticien;Méthodes de quantification;Non;
+M1403;Chargé d'études socio-économiques;Stratégies de communication digitale;Non;
+M1403;Chargé d'études socio-économiques;Normes rédactionnelles;Non;
+M1403;Chargé d'études socio-économiques;Outils de datavisualisation;Oui;Data visualisation
+M1403;Chargé d'études socio-économiques;Méthodes de prospective;Non;
+M1403;Chargé d'études socio-économiques;Intelligence artificielle;Oui;Machine learning / IA
+M1403;Chargé d'études socio-économiques;Conception et analyse d'enquête;Non;
+M1403;Chargé d'études socio-économiques;Socio-économie;Non;
+M1403;Chargé d'études socio-économiques;Utilisation de logiciels d'analyse statistique;Oui;Statistiques
+M1403;Chargé d'études socio-économiques;Economie;Non;
+M1403;Chargé d'études socio-économiques;Logiciels de gestion de base de données;Oui;SQL / bases de données
+M1403;Chargé d'études socio-économiques;Modélisation économique;Non;
+M1403;Chargé d'études socio-économiques;Modélisation statistique;Oui;Statistiques
+M1403;Chargé d'études socio-économiques;Analyse statistique;Oui;Statistiques
+M1403;Chargé d'études socio-économiques;Maîtrise des modèles mathématiques, modélisation;Non;
+M1423;Chief Data Officer;Visualisation de données;Oui;Data visualisation
+M1423;Chief Data Officer;Gestion de bases de données;Oui;SQL / bases de données
+M1423;Chief Data Officer;Esprit d'initiative;Non;
+M1423;Chief Data Officer;Bonnes connaissances des techniques de gestion des données et programmation informatique;Non;
+M1423;Chief Data Officer;Intégration de données;Oui;Préparation et intégration de données (ETL, Airflow)
+M1423;Chief Data Officer;Connaissance des réglementations sur la protection des données;Non;
+M1423;Chief Data Officer;Nettoyage de données;Oui;Préparation et intégration de données (ETL, Airflow)
+M1423;Chief Data Officer;Machine learning pour l'analyse prédictive;Oui;Machine learning / IA
+M1423;Chief Data Officer;Développement de pipelines de données;Oui;Préparation et intégration de données (ETL, Airflow)
+M1423;Chief Data Officer;Mise en place de data warehouses;Oui;Préparation et intégration de données (ETL, Airflow)
+M1423;Chief Data Officer;Développement de tableaux de bord;Oui;Power BI / BI / tableaux de bord
+M1423;Chief Data Officer;Sécurité des données;Non;
+M1423;Chief Data Officer;Utilisation d'outils Business Intelligence (BI) - Informatique décisionnelle;Oui;Power BI / BI / tableaux de bord
+M1423;Chief Data Officer;Protection des données numériques;Non;
+M1423;Chief Data Officer;Administration de bases de données;Oui;SQL / bases de données
+M1423;Chief Data Officer;Analyse statistique avancée;Oui;Statistiques
+M1423;Chief Data Officer;Optimisation de stockage de données;Non;
+M1423;Chief Data Officer;Méthode AGILE;Oui;Méthode agile
