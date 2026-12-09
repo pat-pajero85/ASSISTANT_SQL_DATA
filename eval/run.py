@@ -106,18 +106,17 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def main():
-    import os
     p = argparse.ArgumentParser()
     p.add_argument("--variantes", default="avec,sans")
     p.add_argument("--pause", type=float, default=7)
     p.add_argument("--modele", default=config.MODELE_DEFAUT)
     p.add_argument("--limite", type=int, default=0, help="nombre de questions (0 = toutes)")
     a = p.parse_args()
+    from src.cle import lire_cle
     from src.llm import creer_client
-    cle = os.environ.get("GEMINI_API_KEY")
+    cle = lire_cle()
     if not cle:
-        import tomllib
-        cle = tomllib.loads((config.RACINE / ".streamlit" / "secrets.toml").read_text(encoding="utf-8"))["GEMINI_API_KEY"]
+        raise SystemExit("Clé introuvable : vérifiez .streamlit/secrets.toml")
     client = creer_client(cle)
     questions = charger_questions()
     if a.limite:

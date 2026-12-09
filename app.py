@@ -30,7 +30,7 @@ st.markdown("""
 
 def _cle_api() -> str | None:
     try:
-        cle = st.secrets.get("GEMINI_API_KEY")
+        cle = st.secrets.get(config.NOM_SECRET_CLE) or st.secrets.get("GEMINI_API_KEY")
     except Exception:
         cle = None
     return cle or os.environ.get("GEMINI_API_KEY")
