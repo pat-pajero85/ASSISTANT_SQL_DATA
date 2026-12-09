@@ -8,10 +8,14 @@ class FauxClient:
         """reponses : liste de dict (renvoyés en JSON), de str (texte brut) ou d'exceptions."""
         self.reponses = list(reponses)
         self.prompts = []
+        self.modeles = []
+        self.configs = []
         self.models = SimpleNamespace(generate_content=self._generer)
 
     def _generer(self, model, contents, config=None):
         self.prompts.append(contents)
+        self.modeles.append(model)
+        self.configs.append(config)
         r = self.reponses.pop(0)
         if isinstance(r, Exception):
             raise r

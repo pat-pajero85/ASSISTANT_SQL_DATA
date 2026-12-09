@@ -55,3 +55,12 @@ def test_hors_perimetre():
     at = _app(FauxClient([{"statut": "hors_perimetre", "sql": "", "explication": "Je ne réponds que sur les Pays de la Loire."}]))
     at = _demander(at, "Prix à Lyon ?")
     assert any("Pays de la Loire" in i.value for i in at.info) and len(at.dataframe) == 0
+
+
+def test_indisponible_ne_plante_pas_et_ne_decompte_pas():
+    from google.genai import errors
+    e = errors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
+    at = _app(FauxClient([e] * 6))
+    at = _demander(at, "Q1")
+    assert not at.exception and at.session_state["questions_posees"] == 0
+    assert any("momentanément" in w.value for w in at.warning)

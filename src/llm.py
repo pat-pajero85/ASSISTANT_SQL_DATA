@@ -50,6 +50,10 @@ class ReponseInvalide(Exception):
     pass
 
 
+class ServiceIndisponible(Exception):
+    pass
+
+
 def construire_prompt(question: str, schema: str, glossaire: str, avec_exemples: bool = True,
                       erreur_precedente: str | None = None) -> str:
     parties = [CONSIGNES, "## Tables disponibles\n" + schema, "## Glossaire\n" + glossaire]
@@ -82,16 +86,24 @@ def _decoder(texte: str) -> dict:
 
 def demander(prompt: str, client, modele: str) -> ReponseLLM:
     debut = time.monotonic()
-    try:
-        rep = client.models.generate_content(
-            model=modele, contents=prompt,
-            config=types.GenerateContentConfig(
-                temperature=0, response_mime_type="application/json",
-                response_schema=SCHEMA_REPONSE))
-    except errors.ClientError as e:
-        if e.code == 429:
-            raise QuotaEpuise("Quota gratuit de l'API Gemini atteint.") from e
-        raise
+    reflexion = types.ThinkingConfig(thinking_level=types.ThinkingLevel.LOW)
+    rep = None
+    for essai in (reflexion, None):
+        try:
+            rep = client.models.generate_content(
+                model=modele, contents=prompt,
+                config=types.GenerateContentConfig(
+                    temperature=0, response_mime_type="application/json",
+                    response_schema=SCHEMA_REPONSE, thinking_config=essai))
+            break
+        except errors.ClientError as e:
+            if e.code == 429:
+                raise QuotaEpuise("Quota gratuit de l'API Gemini atteint.") from e
+            if e.code == 400 and essai is not None and "think" in str(e).lower():
+                continue  # modèle qui n'accepte pas le réglage de réflexion
+            raise
+        except errors.ServerError as e:
+            raise ServiceIndisponible("Modèle momentanément saturé.") from e
     d = _decoder(rep.text)
     usage = getattr(rep, "usage_metadata", None)
     return ReponseLLM(statut=d["statut"], sql=d["sql"] or "", explication=d["explication"] or "",

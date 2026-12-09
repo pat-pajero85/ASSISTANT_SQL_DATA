@@ -52,3 +52,23 @@ def test_exemples_executables():
     from src.garde_fous import valider_sql
     for e in EXEMPLES:
         assert len(executer(valider_sql(e["sql"], set(DESCRIPTIONS)), config.BASE)) > 0, e["question"]
+
+
+def _serveur():
+    return errors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
+
+
+def test_service_indisponible():
+    from src.llm import ServiceIndisponible
+    with pytest.raises(ServiceIndisponible):
+        demander("p", FauxClient([_serveur()]), "m")
+
+
+def test_reflexion_reduite_puis_repli():
+    c = FauxClient([ok("SELECT 1")])
+    demander("p", c, "m")
+    assert c.configs[0].thinking_config.thinking_level.name == "LOW"
+    refus = errors.ClientError(400, {"error": {"code": 400, "message": "thinking_level is not supported", "status": "INVALID_ARGUMENT"}})
+    c = FauxClient([refus, ok("SELECT 1")])
+    assert demander("p", c, "m").sql == "SELECT 1"
+    assert c.configs[1].thinking_config is None

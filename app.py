@@ -76,7 +76,7 @@ elif demander and question.strip():
     else:
         with st.spinner("L'IA écrit la requête…"):
             res = repondre(question.strip(), client, modele, config.BASE)
-        if res.statut != "quota":
+        if res.statut not in ("quota", "indisponible"):
             st.session_state["questions_posees"] += 1
         st.session_state["resultat"] = res
 st.caption(f"Questions libres restantes : {max(0, config.QUESTIONS_PAR_SESSION - st.session_state['questions_posees'])}/{config.QUESTIONS_PAR_SESSION}")

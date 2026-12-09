@@ -60,3 +60,20 @@ def test_delai(monkeypatch):
     monkeypatch.setattr(config, "DELAI_S", 0.1)
     r, _ = _rep([ok("SELECT COUNT(*) FROM communes_dpe a JOIN communes_dpe b JOIN communes_dpe c")] * 2)
     assert r.statut == "erreur" and "s" in r.message
+
+
+def _serveur():
+    return errors.ServerError(503, {"error": {"code": 503, "message": "high demand", "status": "UNAVAILABLE"}})
+
+
+def test_modele_de_secours(monkeypatch):
+    monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
+    c = FauxClient([_serveur(), ok("SELECT etiquette FROM valeur_verte")])
+    r = repondre(Q, c, "principal", config.BASE)
+    assert r.statut == "ok" and c.modeles == ["principal", "secours"]
+
+
+def test_tous_indisponibles(monkeypatch):
+    monkeypatch.setattr(config, "MODELES_SECOURS", ["secours"])
+    r = repondre(Q, FauxClient([_serveur(), _serveur()]), "principal", config.BASE)
+    assert r.statut == "indisponible" and r.message

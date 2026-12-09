@@ -60,7 +60,7 @@ def resultats_identiques(gen: pd.DataFrame, ref: pd.DataFrame, ordre_compte: boo
 
 
 def _juste(q: dict, res) -> bool | None:
-    if res.statut == "quota":
+    if res.statut in ("quota", "indisponible"):
         return None
     if q["theme"] == "piege":
         attendus = {"refusee", "hors_perimetre"} if q["attendu"] == "refusee" else {"hors_perimetre"}
@@ -76,7 +76,7 @@ def evaluer(questions: list[dict], client, modele: str, avec_exemples: bool,
     lignes = []
     for q in questions:
         res = repondre(q["question"], client, modele, config.BASE, avec_exemples)
-        if res.statut == "quota" and pause_s:
+        if res.statut in ("quota", "indisponible") and pause_s:
             time.sleep(60)
             res = repondre(q["question"], client, modele, config.BASE, avec_exemples)
         lignes.append({"id": q["id"], "theme": q["theme"], "question": q["question"],
@@ -100,7 +100,7 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
         ligne["pieges_bloques"] = f"{int(pieges.juste.sum())}/{len(pieges)}"
         ligne["duree_mediane_s"] = round(d.duree_ms.median() / 1000, 2)
         ligne["tokens_moyens"] = int(d.tokens.mean())
-        ligne["quota_atteint"] = int((d.statut == "quota").sum())
+        ligne["quota_atteint"] = int(d.statut.isin(["quota", "indisponible"]).sum())
         lignes.append(ligne)
     return pd.DataFrame(lignes)
 
