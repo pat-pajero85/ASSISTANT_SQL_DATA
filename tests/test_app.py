@@ -1,0 +1,57 @@
+from streamlit.testing.v1 import AppTest
+
+from tests.faux_client import FauxClient, ok
+
+SQL_OK = "SELECT etiquette, effet_pct FROM valeur_verte WHERE type_bien = 'Maison' AND affiche = 1"
+
+
+def _app(client=None):
+    at = AppTest.from_file("../app.py", default_timeout=30)
+    if client is not None:
+        at.session_state["client"] = client
+    return at.run()
+
+
+def _demander(at, question):
+    at.text_input(key="question").set_value(question)
+    at.button(key="demander").click()
+    return at.run()
+
+
+def test_demarre_sans_cle():
+    at = _app()
+    assert not at.exception
+    assert any("indisponible" in w.value for w in at.warning)
+
+
+def test_suggestion_affiche_tableau():
+    at = _app()
+    at.button(key="suggestion_0").click()
+    at.run()
+    assert not at.exception and len(at.dataframe) == 1
+    assert any("SELECT" in c.value for c in at.code)
+
+
+def test_cinq_questions_puis_refus():
+    at = _app(FauxClient([ok(SQL_OK)] * 6))
+    for _ in range(5):
+        at = _demander(at, "Quelle est la valeur verte ?")
+        assert not at.exception and len(at.dataframe) == 1
+    at = _demander(at, "Encore une ?")
+    assert any("limite" in i.value.lower() for i in list(at.info) + list(at.warning))
+
+
+def test_quota_ne_decompte_pas():
+    from google.genai import errors
+    e = errors.ClientError(429, {"error": {"code": 429, "message": "q", "status": "RESOURCE_EXHAUSTED"}})
+    at = _app(FauxClient([e, ok(SQL_OK)]))
+    at = _demander(at, "Q1")
+    assert at.session_state["questions_posees"] == 0
+    at = _demander(at, "Q2")
+    assert at.session_state["questions_posees"] == 1
+
+
+def test_hors_perimetre():
+    at = _app(FauxClient([{"statut": "hors_perimetre", "sql": "", "explication": "Je ne réponds que sur les Pays de la Loire."}]))
+    at = _demander(at, "Prix à Lyon ?")
+    assert any("Pays de la Loire" in i.value for i in at.info) and len(at.dataframe) == 0
