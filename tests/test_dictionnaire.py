@@ -35,3 +35,11 @@ def test_glossaire():
         assert g["definition"].strip()
         assert set(g["tables"]) <= set(reel), g["terme"]
     assert "passoire" in glossaire_texte().lower()
+
+
+def test_schema_liste_les_indicateurs():
+    """Le modèle doit connaître les identifiants exacts des indicateurs pour ne pas en inventer."""
+    s = decrire_schema(config.BASE)
+    assert "'offres_data_pdl'" in s and "'evol_data_france'" in s
+    assert "Évolution des offres data depuis 2021T4 – France (%)" in s
+    assert "'valeur_verte_maison_G_pct'" in s and "'part_fg_region_pct'" in s

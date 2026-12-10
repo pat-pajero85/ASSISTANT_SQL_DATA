@@ -43,6 +43,10 @@ def construire_base(sources: Path, cible: Path) -> dict[str, int]:
     with sqlite3.connect(cible) as con:
         for table, fichier in TABLES_SOURCES.items():
             df = _lire(sources / fichier).rename(columns=RENOMMAGES.get(table, {}))
+            # Les codes renommés (ex. departement -> code_departement) n'étaient pas lus en texte.
+            for c in TEXTE:
+                if c in df.columns:
+                    df[c] = df[c].astype("string")
             if "code_departement" in df.columns and "nom_departement" not in df.columns:
                 df["nom_departement"] = df.code_departement.map(config.NOMS_DEPARTEMENTS)
             df.to_sql(table, con, index=False)

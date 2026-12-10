@@ -106,5 +106,12 @@ def decrire_schema(chemin_db: Path) -> str:
         for table, desc in DESCRIPTIONS.items():
             cols = [f"  {c[1]} {c[2] or 'TEXT'} -- {desc['colonnes'][c[1]]}"
                     for c in con.execute(f"PRAGMA table_info({table})")]
-            lignes.append(f"-- {desc['description']}\n{table}(\n" + ",\n".join(cols) + "\n)")
+            bloc = f"-- {desc['description']}\n{table}(\n" + ",\n".join(cols) + "\n)"
+            noms = [c[1] for c in con.execute(f"PRAGMA table_info({table})")]
+            if "indicateur" in noms:
+                champs = "indicateur, libelle" if "libelle" in noms else "indicateur"
+                valeurs = [f"  '{r[0]}'" + (f" : {r[1]}" if len(r) > 1 else "")
+                           for r in con.execute(f"SELECT {champs} FROM {table} ORDER BY rowid")]
+                bloc += "\nValeurs exactes de indicateur :\n" + "\n".join(valeurs)
+            lignes.append(bloc)
     return "\n\n".join(lignes)

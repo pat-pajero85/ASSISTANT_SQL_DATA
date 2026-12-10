@@ -25,3 +25,19 @@ def test_noms_departements(tmp_path):
             assert "nom_departement" in cols and "code_departement" in cols, t
         assert con.execute("SELECT nom_departement FROM rapprochement WHERE code_departement='Total'").fetchone()[0] == "Pays de la Loire"
         assert con.execute("SELECT typeof(code_departement) FROM valeur_verte_departement LIMIT 1").fetchone()[0] == "text"
+
+
+def test_noms_departements_remplis_partout(tmp_path):
+    """Aucune table ne doit avoir de nom de département vide (bug : communes_dpe lu en entier)."""
+    cible = tmp_path / "p.db"
+    construire_base(config.SOURCES, cible)
+    with sqlite3.connect(cible) as con:
+        for (t,) in con.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
+            cols = [c[1] for c in con.execute(f"PRAGMA table_info({t})")]
+            if "code_departement" not in cols:
+                continue
+            assert con.execute(f"SELECT typeof(code_departement) FROM {t} LIMIT 1").fetchone()[0] == "text", t
+            vides = con.execute(f"SELECT COUNT(*) FROM {t} WHERE nom_departement IS NULL").fetchone()[0]
+            assert vides == 0, t
+        n = con.execute("SELECT COUNT(*) FROM communes_dpe WHERE nom_departement = 'Sarthe' AND part_fg_pct > 20").fetchone()[0]
+        assert n == 96
