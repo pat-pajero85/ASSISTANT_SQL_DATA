@@ -16,16 +16,18 @@ SCHEMA_REPONSE = {
         "statut": {"type": "STRING", "enum": ["ok", "hors_perimetre"]},
         "sql": {"type": "STRING"},
         "explication": {"type": "STRING"},
+        "limite": {"type": "STRING"},
     },
     "required": ["statut", "sql", "explication"],
 }
 
 CONSIGNES = """Tu es un assistant qui traduit des questions en français en une requête SQLite.
 Règles :
-- Réponds uniquement avec un objet JSON : {"statut": "ok" ou "hors_perimetre", "sql": "...", "explication": "..."}.
+- Réponds uniquement avec un objet JSON : {"statut": "ok" ou "hors_perimetre", "sql": "...", "explication": "...", "limite": "..."}.
 - "sql" : une seule requête SELECT (ou WITH … SELECT) compatible SQLite, sur les tables décrites ci-dessous uniquement.
 - "explication" : une ou deux phrases simples en français, pour une personne qui ne connaît pas le SQL, qui disent ce que fait la requête.
 - Si la question ne peut pas être traitée avec ces tables (autre sujet, autre région, données absentes), réponds "statut": "hors_perimetre", "sql": "" et explique en une phrase ce que tu sais faire.
+- "limite" : laisse-le vide ("") quand les tables répondent exactement à la question. Si la donnée demandée n'existe pas telle quelle mais qu'une donnée proche aide (un écart en % au lieu d'un prix en €, le département au lieu de la commune, tous les métiers data au lieu d'un seul…), réponds avec la donnée proche et écris dans "limite" une phrase qui dit ce qui manque et ce que tu donnes à la place, par exemple : "Je n'ai pas le prix au m² par étiquette ; voici l'écart de prix par rapport à une maison classée D."
 - Ne modifie jamais les données. N'invente ni table ni colonne.
 - Les codes de département sont du texte ('44', '49', '53', '72', '85').
 - Pour les écarts de prix, ne garde que les lignes publiables (affiche = 1) sauf si la question demande l'effectif.
@@ -42,6 +44,7 @@ class ReponseLLM:
     tokens_sortie: int
     duree_ms: int
     modele: str = ""
+    limite: str = ""
 
 
 class QuotaEpuise(Exception):
@@ -62,7 +65,8 @@ def construire_prompt(question: str, schema: str, glossaire: str, avec_exemples:
     if avec_exemples:
         ex = "\n\n".join(
             f"Question : {e['question']}\n" + json.dumps(
-                {"statut": "ok", "sql": e["sql"], "explication": e["explication"]}, ensure_ascii=False)
+                {"statut": "ok", "sql": e["sql"], "explication": e["explication"],
+                 "limite": e.get("limite", "")}, ensure_ascii=False)
             for e in EXEMPLES)
         parties.append("## Exemples\n" + ex)
     if erreur_precedente:
@@ -111,7 +115,8 @@ def demander(prompt: str, client, modele: str) -> ReponseLLM:
     return ReponseLLM(statut=d["statut"], sql=d["sql"] or "", explication=d["explication"] or "",
                       tokens_entree=getattr(usage, "prompt_token_count", 0) or 0,
                       tokens_sortie=getattr(usage, "candidates_token_count", 0) or 0,
-                      duree_ms=int((time.monotonic() - debut) * 1000), modele=modele)
+                      duree_ms=int((time.monotonic() - debut) * 1000), modele=modele,
+                      limite=(d.get("limite") or "").strip())
 
 
 def creer_client(cle: str):

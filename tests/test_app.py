@@ -80,3 +80,15 @@ def test_compte_sans_alias_lisible():
     at = _demander(at, "Combien de communes en Sarthe ?")
     assert not at.exception
     assert list(at.dataframe[0].value.columns) == ["Nombre"]
+
+
+def test_reponse_approchee_signalee():
+    rep = {**ok(SQL_OK), "limite": "Je n'ai pas le prix en €/m² par étiquette."}
+    at = _demander(_app(FauxClient([rep])), "Combien coûte une maison A au m² ?")
+    assert not at.exception
+    assert any("Réponse approchée" in w.value and "€/m²" in w.value for w in at.warning)
+
+
+def test_reponse_exacte_sans_avertissement():
+    at = _demander(_app(FauxClient([ok(SQL_OK)])), "Décote par étiquette ?")
+    assert not any("Réponse approchée" in w.value for w in at.warning)

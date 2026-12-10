@@ -168,3 +168,14 @@
   theme: piege
   question: Combien d'offres de data analyst à Bordeaux ?
   attendu: hors_perimetre
+# Questions approchées : la donnée exacte n'existe pas, une donnée proche oui.
+# Juste si l'assistant répond ET signale la limite (champ "limite" non vide).
+- id: a01
+  theme: approchee
+  question: Combien coûte une maison classée A en Mayenne au m² ?
+- id: a02
+  theme: approchee
+  question: Combien y a-t-il d'offres de data analyst en Mayenne ?
+- id: a03
+  theme: approchee
+  question: Quelle est la décote d'une maison classée G à Laval ?

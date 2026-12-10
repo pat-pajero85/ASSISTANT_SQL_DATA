@@ -76,3 +76,17 @@ def test_reflexion_reduite_puis_repli():
 
 def test_prompt_privilegie_indicateurs():
     assert "indicateurs_emploi" in construire_prompt("Q", "S", "G")
+
+
+def test_limite_lue_et_facultative():
+    r = demander("p", FauxClient([{**ok("SELECT 1"), "limite": "Je n'ai pas le prix par étiquette."}]), "m")
+    assert r.limite == "Je n'ai pas le prix par étiquette."
+    assert demander("p", FauxClient([ok("SELECT 1")]), "m").limite == ""   # champ absent : vide
+
+
+def test_prompt_demande_de_signaler_les_approximations():
+    from src.llm import SCHEMA_REPONSE
+    p = construire_prompt("Q", "S", "G")
+    assert '"limite"' in p and "limite" in SCHEMA_REPONSE["properties"]
+    assert any(e.get("limite") for e in EXEMPLES)                  # un exemple de réponse approchée
+    assert sum(1 for e in EXEMPLES if e.get("limite")) == 1

@@ -22,4 +22,8 @@ EXEMPLES = [
     {"question": "Quel est le taux de rapprochement en Sarthe ?",
      "sql": "SELECT nom_departement, taux_pct FROM rapprochement WHERE code_departement = '72'",
      "explication": "Je lis la part des ventes sarthoises reliées à leur DPE."},
+    {"question": "Quelle est la prime d'une maison classée A à Angers ?",
+     "sql": "SELECT nom_departement, effet_pct, ic_bas_pct, ic_haut_pct FROM valeur_verte_departement WHERE code_departement = '49' AND type_bien = 'Maison' AND etiquette = 'A' AND affiche = 1",
+     "explication": "Je lis l'écart de prix des maisons classées A par rapport à la classe D en Maine-et-Loire.",
+     "limite": "Je n'ai pas l'écart de prix commune par commune ; voici celui du Maine-et-Loire, le département d'Angers."},
 ]

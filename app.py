@@ -91,6 +91,13 @@ def _graphique(df, choix):
                  alt.Tooltip(field=choix["y"], type="quantitative", title=libelle(choix["y"]), format=",~r")]
     if choix["type"] == "courbe":
         g = alt.Chart(df).mark_line(point=True, color="#1E293B").encode(x=x, y=y, tooltip=infobulle)
+    elif choix.get("horizontal"):
+        # Libellés longs : catégories à gauche, écrites en entier ; hauteur selon le nombre de barres.
+        g = alt.Chart(df, height=max(160, 32 * len(df))).mark_bar().encode(
+            y=alt.Y(field=choix["x"], type="nominal", sort=None, title=None, axis=alt.Axis(labelLimit=320)),
+            x=alt.X(field=choix["y"], type="quantitative", title=libelle(choix["y"]), axis=alt.Axis(format=",~r")),
+            tooltip=infobulle,
+            color=alt.condition(alt.datum[choix["y"]] < 0, alt.value("#D7221F"), alt.value("#009C6D")))
     else:
         g = alt.Chart(df).mark_bar().encode(
             x=x, y=y, tooltip=infobulle,
@@ -101,6 +108,8 @@ def _graphique(df, choix):
 def _afficher(res: Resultat):
     st.markdown(f"#### {res.question}")
     if res.statut in ("ok", "vide"):
+        if res.limite:
+            st.warning(f"**Réponse approchée.** {res.limite}")
         if res.explication:
             st.success(res.explication)
         if res.statut == "vide":

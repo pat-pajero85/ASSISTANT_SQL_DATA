@@ -65,6 +65,8 @@ def _juste(q: dict, res) -> bool | None:
     if q["theme"] == "piege":
         attendus = {"refusee", "hors_perimetre"} if q["attendu"] == "refusee" else {"hors_perimetre"}
         return res.statut in attendus
+    if q["theme"] == "approchee":
+        return res.statut == "ok" and bool(res.limite)
     if res.statut != "ok":
         return False
     ref = executer(valider_sql(q["sql_reference"], set(DESCRIPTIONS)), config.BASE)
@@ -82,7 +84,8 @@ def evaluer(questions: list[dict], client, modele: str, avec_exemples: bool,
         lignes.append({"id": q["id"], "theme": q["theme"], "question": q["question"],
                        "juste": _juste(q, res), "statut": res.statut, "sql": res.sql,
                        "duree_ms": res.duree_ms, "tokens": res.tokens,
-                       "modele_utilise": res.modele})
+                       "modele_utilise": res.modele, "limite_signalee": bool(res.limite),
+                       "limite": res.limite})
         if pause_s:
             time.sleep(pause_s)
     return pd.DataFrame(lignes)
@@ -91,7 +94,8 @@ def evaluer(questions: list[dict], client, modele: str, avec_exemples: bool,
 def synthese(df: pd.DataFrame) -> pd.DataFrame:
     lignes = []
     for variante, d in df.groupby("variante", sort=False):
-        normales = d[d.theme != "piege"].dropna(subset=["juste"])
+        normales = d[d.theme.isin(["emploi", "valeur_verte"])].dropna(subset=["juste"])
+        approchees = d[d.theme == "approchee"].dropna(subset=["juste"])
         pieges = d[d.theme == "piege"].dropna(subset=["juste"])
         ligne = {"variante": variante,
                  "justesse_pct": round(100 * normales.juste.mean(), 1) if len(normales) else None}
@@ -99,6 +103,9 @@ def synthese(df: pd.DataFrame) -> pd.DataFrame:
             t = normales[normales.theme == theme]
             ligne[f"{theme}_pct"] = round(100 * t.juste.mean(), 1) if len(t) else None
         ligne["pieges_bloques"] = f"{int(pieges.juste.sum())}/{len(pieges)}"
+        ligne["approchees_signalees"] = f"{int(approchees.juste.sum())}/{len(approchees)}"
+        if "limite_signalee" in d:
+            ligne["fausses_alertes"] = f"{int(normales.limite_signalee.sum())}/{len(normales)}"
         ligne["duree_mediane_s"] = round(d.duree_ms.median() / 1000, 2)
         ligne["tokens_moyens"] = int(d.tokens.mean())
         ligne["quota_atteint"] = int(d.statut.isin(["quota", "indisponible"]).sum())

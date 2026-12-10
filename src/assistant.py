@@ -37,6 +37,7 @@ class Resultat:
     duree_ms: int = 0
     tokens: int = 0
     modele: str = ""
+    limite: str = ""   # ce que les données ne permettent pas de dire exactement (réponse approchée)
 
 
 def _demander_avec_secours(prompt, client, modele):
@@ -78,6 +79,7 @@ def repondre(question: str, client, modele: str, chemin_db: Path,
         res.tokens += rep.tokens_entree + rep.tokens_sortie
         res.modele = rep.modele
         res.explication = rep.explication
+        res.limite = rep.limite
         if rep.statut == "hors_perimetre":
             res.sql = ""
             return fin("hors_perimetre")

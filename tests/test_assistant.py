@@ -91,3 +91,10 @@ def test_quota_bascule_sur_secours(monkeypatch):
     q = errors.ClientError(429, {"error": {"code": 429, "message": "q", "status": "RESOURCE_EXHAUSTED"}})
     r = repondre(Q, FauxClient([q, ok("SELECT etiquette FROM valeur_verte")]), "principal", config.BASE)
     assert r.statut == "ok" and r.modele == "secours"
+
+
+def test_limite_transmise():
+    rep = {**ok("SELECT etiquette, effet_pct FROM valeur_verte WHERE type_bien='Maison' AND etiquette='A'"),
+           "limite": "Je n'ai pas le prix en €/m² par étiquette ; voici l'écart par rapport à une maison D."}
+    r, _ = _rep([rep])
+    assert r.statut == "ok" and r.limite.startswith("Je n'ai pas le prix")

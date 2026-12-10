@@ -3,6 +3,7 @@ import pandas as pd
 
 COLONNES_TEMPS = ("periode", "trimestre", "annee", "date")
 MAX_BARRES = 30
+LIBELLE_LONG = 12   # au-delà, barres horizontales pour lire les noms en entier
 
 
 def choisir_graphique(df: pd.DataFrame | None) -> dict | None:
@@ -17,5 +18,7 @@ def choisir_graphique(df: pd.DataFrame | None) -> dict | None:
         y = next((c for c in numeriques if c != temps[0]), None)
         return {"type": "courbe", "x": temps[0], "y": y} if y else None
     if textes and len(df) <= MAX_BARRES:
-        return {"type": "barres", "x": textes[0], "y": numeriques[0]}
+        longueur = df[textes[0]].astype(str).str.len().max()
+        return {"type": "barres", "x": textes[0], "y": numeriques[0],
+                "horizontal": bool(longueur > LIBELLE_LONG)}
     return None

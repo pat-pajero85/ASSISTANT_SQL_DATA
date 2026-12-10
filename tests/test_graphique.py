@@ -15,7 +15,7 @@ def test_courbe_periode():
 
 def test_barres():
     df = pd.DataFrame({"etiquette": list("ABC"), "effet_pct": [13.4, 8.9, 4.6], "n": [1, 2, 3]})
-    assert choisir_graphique(df) == {"type": "barres", "x": "etiquette", "y": "effet_pct"}
+    assert choisir_graphique(df) == {"type": "barres", "x": "etiquette", "y": "effet_pct", "horizontal": False}
 
 
 def test_une_colonne_ou_trop_de_lignes():
@@ -26,3 +26,10 @@ def test_une_colonne_ou_trop_de_lignes():
 
 def test_une_seule_ligne():
     assert choisir_graphique(pd.DataFrame({"metier": ["x"], "offres": [3]})) is None
+
+
+def test_barres_horizontales_si_libelles_longs():
+    courts = pd.DataFrame({"etiquette": list("ABC"), "effet_pct": [13.4, 8.9, 4.6]})
+    longs = pd.DataFrame({"metier": ["Data engineer", "Chargé d'études socio-économiques"], "offres": [550, 350]})
+    assert choisir_graphique(courts)["horizontal"] is False
+    assert choisir_graphique(longs)["horizontal"] is True

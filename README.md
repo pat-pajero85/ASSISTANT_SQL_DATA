@@ -64,7 +64,7 @@ pip install -r requirements.txt
 # A-S-D_API_KEY = "votre_clé"
 
 streamlit run app.py
-python -m pytest -q                      # 89 tests
+python -m pytest -q                      # 97 tests
 python -m eval.run --variantes avec --pause 7   # évaluation (consomme le quota gratuit)
 ```
 

@@ -13,13 +13,13 @@ Q = charger_questions()
 
 def test_jeu_complet():
     themes = [q["theme"] for q in Q]
-    assert themes.count("piege") == 10 and len(Q) == 40
-    assert len({q["id"] for q in Q}) == 40
+    assert themes.count("piege") == 10 and themes.count("approchee") == 3 and len(Q) == 43
+    assert len({q["id"] for q in Q}) == 43
 
 
 def test_references_executables():
     for q in Q:
-        if q["theme"] != "piege":
+        if q["theme"] not in ("piege", "approchee"):
             assert len(executer(valider_sql(q["sql_reference"], set(DESCRIPTIONS)), config.BASE)) > 0, q["id"]
 
 
@@ -63,3 +63,24 @@ def test_synthese():
     s = synthese(df).iloc[0]
     assert s.justesse_pct == 50.0 and s.pieges_bloques == "1/1" and s.quota_atteint == 1
     assert s.emploi_pct == 100.0 and s.valeur_verte_pct == 0.0
+
+
+
+def test_approchee_juste_seulement_si_limite_signalee():
+    a = [{"id": "a", "theme": "approchee", "question": "Prix d'une maison A ?"}]
+    sql = "SELECT effet_pct FROM valeur_verte WHERE etiquette = 'A'"
+    sans = evaluer(a, FauxClient([ok(sql)]), "m", True, 0)
+    avec = evaluer(a, FauxClient([{**ok(sql), "limite": "Pas de prix par étiquette."}]), "m", True, 0)
+    assert not sans.juste.iloc[0] and avec.juste.iloc[0]
+    assert avec.limite_signalee.iloc[0] and not sans.limite_signalee.iloc[0]
+
+
+def test_synthese_approchees_et_fausses_alertes():
+    from eval.run import synthese
+    df = pd.DataFrame({"variante": ["avec"] * 4, "theme": ["emploi", "emploi", "approchee", "approchee"],
+                       "juste": [True, True, True, False], "statut": ["ok"] * 4,
+                       "limite_signalee": [True, False, True, False],
+                       "duree_ms": [1000] * 4, "tokens": [100] * 4})
+    s = synthese(df).iloc[0]
+    assert s.justesse_pct == 100.0                    # les approchées ne comptent pas dans la justesse
+    assert s.approchees_signalees == "1/2" and s.fausses_alertes == "1/2"
