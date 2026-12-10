@@ -64,3 +64,19 @@ def test_indisponible_ne_plante_pas_et_ne_decompte_pas():
     at = _demander(at, "Q1")
     assert not at.exception and at.session_state["questions_posees"] == 0
     assert any("momentanément" in w.value for w in at.warning)
+
+
+def test_tableau_en_francais():
+    at = _app()
+    at.button(key="suggestion_4").click()          # évolution des offres data
+    at.run()
+    assert not at.exception
+    colonnes = list(at.dataframe[0].value.columns)
+    assert colonnes == ["Trimestre", "Offres data (12 mois)"]
+
+
+def test_compte_sans_alias_lisible():
+    at = _app(FauxClient([ok("SELECT COUNT(*) FROM communes_dpe WHERE code_departement = '72'")]))
+    at = _demander(at, "Combien de communes en Sarthe ?")
+    assert not at.exception
+    assert list(at.dataframe[0].value.columns) == ["Nombre"]

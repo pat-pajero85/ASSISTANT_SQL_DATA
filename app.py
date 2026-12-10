@@ -5,6 +5,7 @@ import altair as alt
 import streamlit as st
 
 from src import config
+from src.affichage import LOCALE_FR, libelle, tableau
 from src.assistant import Resultat, repondre
 from src.dictionnaire import DESCRIPTIONS
 from src.glossaire import GLOSSAIRE
@@ -83,16 +84,18 @@ st.caption(f"Questions libres restantes : {max(0, config.QUESTIONS_PAR_SESSION -
 
 
 def _graphique(df, choix):
+    # Champs passés explicitement (field=…) : un nom comme COUNT(*) n'est pas réinterprété par Altair.
+    x = alt.X(field=choix["x"], type="nominal", sort=None, title=None)
+    y = alt.Y(field=choix["y"], type="quantitative", title=libelle(choix["y"]), axis=alt.Axis(format=",~r"))
+    infobulle = [alt.Tooltip(field=choix["x"], type="nominal", title=libelle(choix["x"])),
+                 alt.Tooltip(field=choix["y"], type="quantitative", title=libelle(choix["y"]), format=",~r")]
     if choix["type"] == "courbe":
-        g = alt.Chart(df).mark_line(point=True, color="#1E293B").encode(
-            x=alt.X(f"{choix['x']}:N", sort=None, title=None),
-            y=alt.Y(f"{choix['y']}:Q", title=choix["y"]))
+        g = alt.Chart(df).mark_line(point=True, color="#1E293B").encode(x=x, y=y, tooltip=infobulle)
     else:
         g = alt.Chart(df).mark_bar().encode(
-            x=alt.X(f"{choix['x']}:N", sort=None, title=None),
-            y=alt.Y(f"{choix['y']}:Q", title=choix["y"]),
+            x=x, y=y, tooltip=infobulle,
             color=alt.condition(alt.datum[choix["y"]] < 0, alt.value("#D7221F"), alt.value("#009C6D")))
-    st.altair_chart(g, width="stretch")
+    st.altair_chart(g.configure(locale=LOCALE_FR), width="stretch")
 
 
 def _afficher(res: Resultat):
@@ -108,9 +111,9 @@ def _afficher(res: Resultat):
                 g, t = st.columns([3, 2])
                 with g:
                     _graphique(res.donnees, choix)
-                t.dataframe(res.donnees, hide_index=True, width="stretch")
+                t.dataframe(tableau(res.donnees), hide_index=True, width="stretch")
             else:
-                st.dataframe(res.donnees, hide_index=True, width="stretch")
+                st.dataframe(tableau(res.donnees), hide_index=True, width="stretch")
     elif res.statut == "hors_perimetre":
         st.info(res.explication or "Cette question sort du périmètre de mes données.")
     elif res.statut == "refusee":
