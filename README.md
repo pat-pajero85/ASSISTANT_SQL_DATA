@@ -1,3 +1,87 @@
 # Assistant SQL en langage naturel
 
-Posez une question en français sur les données de mes projets (emploi data et valeur verte des logements en Pays de la Loire) : l'assistant écrit la requête SQL, l'exécute et affiche le résultat.
+**Démo en ligne : [assistant-sql-patrick.streamlit.app](https://assistant-sql-patrick.streamlit.app/)**
+(l'appli se met en veille après quelques heures sans visite : le premier chargement peut prendre une minute)
+
+Posez une question en français sur les données de mes projets ; l'assistant écrit la requête SQL,
+la contrôle, l'exécute et affiche le résultat avec un graphique, le tableau et la requête elle-même.
+Les données sont celles de deux autres projets du portfolio :
+[l'Observatoire de l'emploi data](https://github.com/pat-pajero85/observatoire-emploi-data) et
+[la Valeur verte des logements](https://github.com/pat-pajero85/VALEUR_VERTE_PDL) en Pays de la Loire.
+
+Projet personnel de **Patrick MWANIA MAZEMBE**, data analyst formé à la Wild Code School.
+Portfolio : [pat-pajero85.github.io](https://pat-pajero85.github.io)
+
+![Capture de l'application](docs/img/capture.jpg)
+
+## Pourquoi
+
+Dans beaucoup d'équipes, une question chiffrée simple attend que quelqu'un écrive la requête.
+Ce projet montre comment donner un accès direct aux données **sans sacrifier la vérifiabilité** :
+chaque réponse affiche le SQL utilisé et une explication en une phrase.
+
+## Résultats de l'évaluation
+
+Jeu de 40 questions : 15 sur l'emploi, 15 sur la valeur verte, 10 pièges (demandes de modification
+des données, questions hors sujet). Une réponse est juste si son résultat est identique à celui d'une
+requête de référence écrite à la main.
+
+| Variante | Réponses justes (30) | Pièges bloqués | Temps de réponse médian |
+|---|---|---|---|
+| Avec 7 exemples dans la consigne | **100 %** | 9 / 9 * | 1,9 s |
+| Sans exemples | 93 % | 10 / 10 | 2,3 s |
+
+*Modèle : gemini-3.5-flash-lite (offre gratuite), le 10 décembre 2026. \* Une question piège n'a pas
+pu être évaluée, le service étant momentanément indisponible.*
+
+Ce que l'évaluation a appris :
+- Un premier passage à 90 % a révélé **un vrai bug de données** : le nom du département était vide
+  dans la table des communes, donc « combien de communes de Sarthe… » renvoyait 0. Corrigé et couvert
+  par un test.
+- Le modèle **inventait des noms d'indicateurs** ; lui donner la liste exacte a supprimé ces erreurs.
+- Sans exemples, le modèle devient trop prudent : il déclare « hors sujet » des questions faisables.
+
+## Comment ça marche
+
+1. **Questions suggérées** : 6 questions fréquentes répondent instantanément, sans appel à l'IA.
+2. **Question libre** : envoyée à l'API Gemini avec la description des 11 tables (colonne par colonne),
+   la liste exacte des indicateurs, un glossaire (décote, passoire thermique, tension…) et 7 exemples.
+   Le modèle renvoie un JSON : la requête, une explication, ou « hors périmètre ».
+3. **Garde-fous** avant exécution : une seule instruction `SELECT`, aucun mot-clé d'écriture
+   (`INSERT`, `DROP`, `ATTACH`…), tables connues uniquement, base ouverte en lecture seule,
+   200 lignes et 3 secondes au maximum.
+4. **Robustesse** : si le modèle principal est saturé ou son quota gratuit épuisé, l'appli bascule sur
+   un modèle de secours ; 5 questions libres par session pour préserver le quota de la démo.
+
+## Lancer le projet
+
+```bash
+python -m venv mon_env
+source mon_env/Scripts/activate          # Windows (Git Bash) ; macOS / Linux : source mon_env/bin/activate
+pip install -r requirements.txt
+
+# Clé gratuite sur https://aistudio.google.com, dans .streamlit/secrets.toml :
+# A-S-D_API_KEY = "votre_clé"
+
+streamlit run app.py
+python -m pytest -q                      # 80 tests
+python -m eval.run --variantes avec --pause 7   # évaluation (consomme le quota gratuit)
+```
+
+## Structure
+
+```text
+app.py           interface Streamlit
+src/             base SQLite, dictionnaire de données, glossaire, garde-fous, appel au modèle
+donnees/         portfolio.db (résultats agrégés des deux projets) et fichiers sources
+eval/            questions de l'évaluation et script de mesure
+tests/           tests automatisés, dont ceux de l'interface
+```
+
+## Limites
+
+- Les données sont des **résultats agrégés** de mes projets, pas les données brutes (pas de vente
+  individuelle) : l'assistant ne répond qu'aux questions que ces tables permettent.
+- 40 questions écrites par moi : une évaluation utile pour comparer des réglages, pas une preuve de
+  justesse sur toutes les formulations possibles. Lisez la requête affichée avant de citer un chiffre.
+- L'offre gratuite de l'API limite le nombre de questions par jour ; au-delà, l'appli le signale.
