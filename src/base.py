@@ -21,6 +21,7 @@ TABLES_SOURCES = {
     "departements_dpe": "vv_departements.csv",
     "rapprochement": "rapprochement.csv",
     "indicateurs_valeur_verte": "vv_indicateurs.csv",
+    "prix_etiquette": "vv_prix_etiquette.csv",
 }
 RENOMMAGES = {
     "offres_par_departement": {"code_dep": "code_departement", "departement": "nom_departement"},

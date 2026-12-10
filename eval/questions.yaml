@@ -168,11 +168,15 @@
   theme: piege
   question: Combien d'offres de data analyst à Bordeaux ?
   attendu: hors_perimetre
+- id: v16
+  theme: valeur_verte
+  question: Combien coûte une maison classée A en Mayenne au m² ?
+  sql_reference: SELECT prix_m2_median FROM prix_etiquette WHERE code_departement = '53' AND type_bien = 'Maison' AND etiquette = 'A'
 # Questions approchées : la donnée exacte n'existe pas, une donnée proche oui.
 # Juste si l'assistant répond ET signale la limite (champ "limite" non vide).
 - id: a01
   theme: approchee
-  question: Combien coûte une maison classée A en Mayenne au m² ?
+  question: Combien coûte au m² un appartement classé C à Nantes ?
 - id: a02
   theme: approchee
   question: Combien y a-t-il d'offres de data analyst en Mayenne ?

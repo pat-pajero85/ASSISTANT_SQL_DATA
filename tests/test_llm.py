@@ -90,3 +90,9 @@ def test_prompt_demande_de_signaler_les_approximations():
     assert '"limite"' in p and "limite" in SCHEMA_REPONSE["properties"]
     assert any(e.get("limite") for e in EXEMPLES)                  # un exemple de réponse approchée
     assert sum(1 for e in EXEMPLES if e.get("limite")) == 1
+
+
+
+def test_prompt_prix_observe():
+    p = construire_prompt("Q", "S", "G")
+    assert "prix_etiquette" in p and "observé" in p

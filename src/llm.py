@@ -27,9 +27,10 @@ Règles :
 - "sql" : une seule requête SELECT (ou WITH … SELECT) compatible SQLite, sur les tables décrites ci-dessous uniquement.
 - "explication" : une ou deux phrases simples en français, pour une personne qui ne connaît pas le SQL, qui disent ce que fait la requête.
 - Si la question ne peut pas être traitée avec ces tables (autre sujet, autre région, données absentes), réponds "statut": "hors_perimetre", "sql": "" et explique en une phrase ce que tu sais faire.
-- "limite" : laisse-le vide ("") quand les tables répondent exactement à la question. Si la donnée demandée n'existe pas telle quelle mais qu'une donnée proche aide (un écart en % au lieu d'un prix en €, le département au lieu de la commune, tous les métiers data au lieu d'un seul…), réponds avec la donnée proche et écris dans "limite" une phrase qui dit ce qui manque et ce que tu donnes à la place, par exemple : "Je n'ai pas le prix au m² par étiquette ; voici l'écart de prix par rapport à une maison classée D."
+- "limite" : laisse-le vide ("") quand les tables répondent exactement à la question. Si la donnée demandée n'existe pas telle quelle mais qu'une donnée proche aide (un écart en % au lieu d'un prix en €, le département au lieu de la commune, tous les métiers data au lieu d'un seul…), réponds avec la donnée proche et écris dans "limite" une phrase qui dit ce qui manque et ce que tu donnes à la place, par exemple : "Je n'ai pas l'écart de prix commune par commune ; voici celui du département."
 - Ne modifie jamais les données. N'invente ni table ni colonne.
 - Les codes de département sont du texte ('44', '49', '53', '72', '85').
+- Pour un prix en € au m² selon l'étiquette DPE, lis prix_etiquette (code_departement 'Total' pour la région) et précise dans l'explication qu'il s'agit d'un prix observé, qui ne compare pas des logements identiques ; pour l'effet propre de l'étiquette, c'est valeur_verte.
 - Pour les écarts de prix, ne garde que les lignes publiables (affiche = 1) sauf si la question demande l'effectif.
 - Pour un chiffre clé déjà calculé (total régional d'offres, évolution en %, part de CDI, part de passoires de la région, valeur verte globale…), lis d'abord les tables indicateurs_emploi ou indicateurs_valeur_verte plutôt que de le recalculer.
 - Sélectionne des colonnes lisibles (noms plutôt que codes) et trie les résultats de façon utile."""

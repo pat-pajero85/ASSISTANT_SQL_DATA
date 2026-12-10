@@ -22,7 +22,7 @@ chaque réponse affiche le SQL utilisé et une explication en une phrase.
 
 ## Résultats de l'évaluation
 
-Jeu de 40 questions : 15 sur l'emploi, 15 sur la valeur verte, 10 pièges (demandes de modification
+Jeu de 40 questions (mesures ci-dessous) : 15 sur l'emploi, 15 sur la valeur verte, 10 pièges (demandes de modification
 des données, questions hors sujet). Une réponse est juste si son résultat est identique à celui d'une
 requête de référence écrite à la main.
 
@@ -44,7 +44,7 @@ Ce que l'évaluation a appris :
 ## Comment ça marche
 
 1. **Questions suggérées** : 6 questions fréquentes répondent instantanément, sans appel à l'IA.
-2. **Question libre** : envoyée à l'API Gemini avec la description des 11 tables (colonne par colonne),
+2. **Question libre** : envoyée à l'API Gemini avec la description des 12 tables (colonne par colonne),
    la liste exacte des indicateurs, un glossaire (décote, passoire thermique, tension…) et 7 exemples.
    Le modèle renvoie un JSON : la requête, une explication, ou « hors périmètre ».
 3. **Garde-fous** avant exécution : une seule instruction `SELECT`, aucun mot-clé d'écriture
@@ -64,7 +64,7 @@ pip install -r requirements.txt
 # A-S-D_API_KEY = "votre_clé"
 
 streamlit run app.py
-python -m pytest -q                      # 97 tests
+python -m pytest -q                      # 99 tests
 python -m eval.run --variantes avec --pause 7   # évaluation (consomme le quota gratuit)
 ```
 

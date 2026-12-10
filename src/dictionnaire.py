@@ -93,6 +93,14 @@ DESCRIPTIONS = {
                      "ambigues": "Ventes écartées car plusieurs DPE possibles",
                      "sans_dpe": "Ventes sans DPE trouvé",
                      "taux_pct": "Taux de rapprochement (%) = (adresse + proximite) / ventes"}},
+    "prix_etiquette": {
+        "description": "Projet valeur verte : prix médian au m² OBSERVÉ des ventes reliées à leur DPE (2021-2025), par département (code_departement 'Total' = Pays de la Loire), type de bien et étiquette. Ce n'est pas un prix à caractéristiques égales : il mélange l'effet de l'étiquette avec ceux du lieu, de l'âge et de la taille du logement.",
+        "colonnes": {**_DEP,
+                     "type_bien": "'Maison' ou 'Appartement'",
+                     "etiquette": "Étiquette DPE de A (meilleure) à G (pire)",
+                     "prix_m2_median": "Prix médian au m² observé en € (vide si moins de 100 ventes)",
+                     "n": "Nombre de ventes",
+                     "affiche": "1 si le prix est publiable (au moins 100 ventes), 0 sinon"}},
     "indicateurs_valeur_verte": {
         "description": "Projet valeur verte : chiffres clés, une ligne par indicateur (ex. 'valeur_verte_maison_G_pct', 'part_fg_region_pct').",
         "colonnes": {"indicateur": "Identifiant de l'indicateur",

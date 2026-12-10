@@ -7,7 +7,7 @@ from src.base import TABLES_SOURCES, construire_base
 def test_construire_base(tmp_path):
     cible = tmp_path / "p.db"
     comptes = construire_base(config.SOURCES, cible)
-    assert len(comptes) == 11 and all(n > 0 for n in comptes.values())
+    assert len(comptes) == 12 and all(n > 0 for n in comptes.values())
     with sqlite3.connect(cible) as con:
         tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         assert tables == set(TABLES_SOURCES)
@@ -41,3 +41,15 @@ def test_noms_departements_remplis_partout(tmp_path):
             assert vides == 0, t
         n = con.execute("SELECT COUNT(*) FROM communes_dpe WHERE nom_departement = 'Sarthe' AND part_fg_pct > 20").fetchone()[0]
         assert n == 96
+
+
+
+def test_prix_par_etiquette(tmp_path):
+    cible = tmp_path / "p.db"
+    construire_base(config.SOURCES, cible)
+    with sqlite3.connect(cible) as con:
+        prix = con.execute("SELECT prix_m2_median FROM prix_etiquette WHERE nom_departement = 'Mayenne' "
+                           "AND type_bien = 'Maison' AND etiquette = 'A'").fetchone()[0]
+        assert prix == 2131
+        region = con.execute("SELECT COUNT(*) FROM prix_etiquette WHERE code_departement = 'Total'").fetchone()[0]
+        assert region == 14
