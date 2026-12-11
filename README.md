@@ -1,7 +1,7 @@
 # Assistant SQL en langage naturel
 
 **Démo en ligne : [assistant-sql-patrick.streamlit.app](https://assistant-sql-patrick.streamlit.app/)**
-(l'appli se met en veille après quelques heures sans visite : le premier chargement peut prendre une minute)
+(un script GitHub Actions la réveille toutes les 8 heures ; si elle dort malgré tout, le premier chargement prend environ une minute)
 
 Posez une question en français sur les données de mes projets ; l'assistant écrit la requête SQL,
 la contrôle, l'exécute et affiche le résultat avec un graphique, le tableau et la requête elle-même.
@@ -73,7 +73,7 @@ pip install -r requirements.txt
 # A-S-D_API_KEY = "votre_clé"
 
 streamlit run app.py
-python -m pytest -q                      # 99 tests
+python -m pytest -q                      # 102 tests
 python -m eval.run --variantes avec --pause 7   # évaluation (consomme le quota gratuit)
 ```
 
@@ -85,6 +85,7 @@ src/             base SQLite, dictionnaire de données, glossaire, garde-fous, a
 donnees/         portfolio.db (résultats agrégés des deux projets) et fichiers sources
 eval/            questions de l'évaluation et script de mesure
 tests/           tests automatisés, dont ceux de l'interface
+outils/reveil.py réveil automatique de la démo toutes les 8 h (GitHub Actions)
 ```
 
 ## Limites
