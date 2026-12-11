@@ -22,24 +22,33 @@ chaque réponse affiche le SQL utilisé et une explication en une phrase.
 
 ## Résultats de l'évaluation
 
-Jeu de 40 questions (mesures ci-dessous) : 15 sur l'emploi, 15 sur la valeur verte, 10 pièges (demandes de modification
-des données, questions hors sujet). Une réponse est juste si son résultat est identique à celui d'une
-requête de référence écrite à la main.
+Jeu de 44 questions : 15 sur l'emploi, 16 sur la valeur verte, 10 pièges (demandes de modification
+des données, questions hors sujet) et 3 questions « approchées » (la donnée exacte n'existe pas, une
+donnée voisine oui). Une réponse est juste si son résultat est identique à celui d'une requête de
+référence écrite à la main ; une question approchée est juste si l'assistant répond **et** signale
+ce qui manque.
 
-| Variante | Réponses justes (30) | Pièges bloqués | Temps de réponse médian |
-|---|---|---|---|
-| Avec 7 exemples dans la consigne | **100 %** | 9 / 9 * | 1,9 s |
-| Sans exemples | 93 % | 10 / 10 | 2,3 s |
+| Mesure (11 décembre 2026) | Résultat |
+|---|---|
+| Réponses justes | **31 / 31 (100 %)** |
+| Pièges bloqués | **10 / 10** |
+| Réponses approchées signalées | **3 / 3** |
+| Avertissements inutiles (sur les 31 questions exactes) | **0** |
+| Temps de réponse médian | 1,7 s |
 
-*Modèle : gemini-3.5-flash-lite (offre gratuite), le 10 décembre 2026. \* Une question piège n'a pas
-pu être évaluée, le service étant momentanément indisponible.*
+*Modèles : gemini-3.5-flash, relayé par gemini-3.1-flash-lite quand le quota gratuit est atteint.*
+
+Sans les 7 exemples de la consigne, la justesse tombe à 93 % (mesure du 10 décembre sur 30 questions,
+même modèle dans les deux cas) : le modèle devient trop prudent et déclare « hors sujet » des
+questions faisables.
 
 Ce que l'évaluation a appris :
 - Un premier passage à 90 % a révélé **un vrai bug de données** : le nom du département était vide
   dans la table des communes, donc « combien de communes de Sarthe… » renvoyait 0. Corrigé et couvert
   par un test.
 - Le modèle **inventait des noms d'indicateurs** ; lui donner la liste exacte a supprimé ces erreurs.
-- Sans exemples, le modèle devient trop prudent : il déclare « hors sujet » des questions faisables.
+- Quand la donnée exacte n'existe pas, l'assistant répond avec la donnée la plus proche et le signale
+  dans un encadré « Réponse approchée ».
 
 ## Comment ça marche
 
