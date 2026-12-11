@@ -5,3 +5,7 @@ __pycache__/
 .pytest_cache/
 docs/superpowers/
 .superpowers/
+
+# Sorties de l'évaluation (régénérées à chaque passage ; chiffres repris dans le README)
+eval/resultats.csv
+eval/resultats.md
