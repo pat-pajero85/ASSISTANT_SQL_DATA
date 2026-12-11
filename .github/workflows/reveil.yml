@@ -15,9 +15,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Installer Playwright et Chromium
-        run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
+      - name: Installer Playwright (Chrome est déjà sur la machine GitHub)
+        run: pip install playwright
       - name: Ouvrir la démo et la réveiller si besoin
+        env:
+          REVEIL_CANAL: chrome
         run: python outils/reveil.py
