@@ -1,0 +1,23 @@
+# Garde la démo Streamlit éveillée (l'offre gratuite la met en veille après 12 h sans visite).
+name: Réveil de la démo
+
+on:
+  schedule:
+    - cron: "17 */8 * * *"   # toutes les 8 heures (heure UTC)
+  workflow_dispatch:          # bouton « Run workflow » pour un lancement manuel
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer Playwright et Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Ouvrir la démo et la réveiller si besoin
+        run: python outils/reveil.py
