@@ -172,6 +172,14 @@
   theme: valeur_verte
   question: Combien coûte une maison classée A en Mayenne au m² ?
   sql_reference: SELECT prix_m2_median FROM prix_etiquette WHERE code_departement = '53' AND type_bien = 'Maison' AND etiquette = 'A'
+- id: v17
+  theme: valeur_verte
+  question: Quel est le prix au m² d'une maison en Sarthe ?
+  sql_reference: SELECT prix_m2_median FROM prix_type_bien WHERE code_departement = '72' AND type_bien = 'Maison'
+- id: v18
+  theme: valeur_verte
+  question: Comment évolue le prix au m² des maisons en Pays de la Loire depuis 2021 ?
+  sql_reference: SELECT annee, prix_m2_median FROM prix_annee WHERE code_departement = 'Total' AND type_bien = 'Maison' ORDER BY annee
 # Questions approchées : la donnée exacte n'existe pas, une donnée proche oui.
 # Juste si l'assistant répond ET signale la limite (champ "limite" non vide).
 - id: a01

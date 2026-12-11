@@ -30,6 +30,7 @@ Règles :
 - "limite" : laisse-le vide ("") quand les tables répondent exactement à la question. Si la donnée demandée n'existe pas telle quelle mais qu'une donnée proche aide (un écart en % au lieu d'un prix en €, le département au lieu de la commune, tous les métiers data au lieu d'un seul…), réponds avec la donnée proche et écris dans "limite" une phrase qui dit ce qui manque et ce que tu donnes à la place, par exemple : "Je n'ai pas l'écart de prix commune par commune ; voici celui du département."
 - Ne modifie jamais les données. N'invente ni table ni colonne.
 - Les codes de département sont du texte ('44', '49', '53', '72', '85').
+- Prix au m² : par département ou région et type de bien → prix_type_bien ; évolution dans le temps → prix_annee ; selon l'étiquette DPE → prix_etiquette ; par commune → communes_dpe (tous types de biens confondus).
 - Pour un prix en € au m² selon l'étiquette DPE, lis prix_etiquette (code_departement 'Total' pour la région) et précise dans l'explication qu'il s'agit d'un prix observé, qui ne compare pas des logements identiques ; pour l'effet propre de l'étiquette, c'est valeur_verte.
 - Pour les écarts de prix, ne garde que les lignes publiables (affiche = 1) sauf si la question demande l'effectif.
 - Pour un chiffre clé déjà calculé (total régional d'offres, évolution en %, part de CDI, part de passoires de la région, valeur verte globale…), lis d'abord les tables indicateurs_emploi ou indicateurs_valeur_verte plutôt que de le recalculer.

@@ -7,7 +7,7 @@ from src.base import TABLES_SOURCES, construire_base
 def test_construire_base(tmp_path):
     cible = tmp_path / "p.db"
     comptes = construire_base(config.SOURCES, cible)
-    assert len(comptes) == 12 and all(n > 0 for n in comptes.values())
+    assert len(comptes) == 14 and all(n > 0 for n in comptes.values())
     with sqlite3.connect(cible) as con:
         tables = {r[0] for r in con.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         assert tables == set(TABLES_SOURCES)
@@ -53,3 +53,18 @@ def test_prix_par_etiquette(tmp_path):
         assert prix == 2131
         region = con.execute("SELECT COUNT(*) FROM prix_etiquette WHERE code_departement = 'Total'").fetchone()[0]
         assert region == 14
+
+
+
+def test_prix_par_type_et_annee(tmp_path):
+    cible = tmp_path / "p.db"
+    construire_base(config.SOURCES, cible)
+    with sqlite3.connect(cible) as con:
+        assert con.execute("SELECT prix_m2_median FROM prix_type_bien WHERE nom_departement = 'Sarthe' "
+                           "AND type_bien = 'Maison'").fetchone()[0] == 1587
+        annees = [r[0] for r in con.execute("SELECT annee FROM prix_annee WHERE code_departement = 'Total' "
+                                             "AND type_bien = 'Maison' ORDER BY annee")]
+        assert annees == [2021, 2022, 2023, 2024, 2025]
+        # Prix arrondis à l'euro partout (plus de 1 630,95)
+        for t in ("departements_dpe", "communes_dpe", "prix_etiquette", "prix_type_bien", "prix_annee"):
+            assert con.execute(f"SELECT COUNT(*) FROM {t} WHERE prix_m2_median <> ROUND(prix_m2_median)").fetchone()[0] == 0, t

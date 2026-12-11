@@ -13,8 +13,8 @@ Q = charger_questions()
 
 def test_jeu_complet():
     themes = [q["theme"] for q in Q]
-    assert themes.count("piege") == 10 and themes.count("approchee") == 3 and len(Q) == 44
-    assert len({q["id"] for q in Q}) == 44
+    assert themes.count("piege") == 10 and themes.count("approchee") == 3 and len(Q) == 46
+    assert len({q["id"] for q in Q}) == 46
 
 
 def test_references_executables():

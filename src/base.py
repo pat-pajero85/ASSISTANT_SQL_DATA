@@ -22,6 +22,8 @@ TABLES_SOURCES = {
     "rapprochement": "rapprochement.csv",
     "indicateurs_valeur_verte": "vv_indicateurs.csv",
     "prix_etiquette": "vv_prix_etiquette.csv",
+    "prix_type_bien": "vv_prix_type.csv",
+    "prix_annee": "vv_prix_annee.csv",
 }
 RENOMMAGES = {
     "offres_par_departement": {"code_dep": "code_departement", "departement": "nom_departement"},
@@ -48,6 +50,9 @@ def construire_base(sources: Path, cible: Path) -> dict[str, int]:
             for c in TEXTE:
                 if c in df.columns:
                     df[c] = df[c].astype("string")
+            # Prix au m² arrondis à l'euro (les sources gardent parfois des centimes).
+            if "prix_m2_median" in df.columns:
+                df["prix_m2_median"] = df["prix_m2_median"].round(0)
             if "code_departement" in df.columns and "nom_departement" not in df.columns:
                 df["nom_departement"] = df.code_departement.map(config.NOMS_DEPARTEMENTS)
             df.to_sql(table, con, index=False)

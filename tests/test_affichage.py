@@ -13,6 +13,7 @@ def test_libelles_connus():
     assert libelle("offres_data") == "Offres data (12 mois)"
     assert libelle("effet_pct") == "Écart de prix (%)"
     assert libelle("nom_departement") == "Département"
+    assert libelle("annee") == "Année" and libelle("surface_mediane") == "Surface médiane (m²)"
 
 
 def test_libelles_des_calculs_sql():
@@ -41,7 +42,7 @@ def test_tableau_renomme_et_formate():
     df = pd.DataFrame({"periode": ["2021T4", "2022T1"], "offres_data": [1680, 1790],
                        "code_departement": ["44", "49"], "annee": [2021, 2022]})
     styl = tableau(df)
-    assert list(styl.data.columns) == ["Trimestre", "Offres data (12 mois)", "Code département", "Annee"]
+    assert list(styl.data.columns) == ["Trimestre", "Offres data (12 mois)", "Code département", "Année"]
     html = styl.to_html()
     assert "1\u00a0680" in html
     assert "2021" in html and "2\u00a0021" not in html          # une année ne prend pas d'espace

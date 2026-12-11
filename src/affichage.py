@@ -28,6 +28,7 @@ LIBELLES = {
     "affiche": "Publiable", "code_commune": "Code commune", "nom_commune": "Commune",
     "prix_m2_median": "Prix médian (€/m²)", "n_ventes": "Ventes", "n_dpe": "DPE",
     "part_fg_pct": "Passoires F ou G (%)", "part_g_pct": "Logements G (%)",
+    "annee": "Année", "surface_mediane": "Surface médiane (m²)",
     "lat_commune": "Latitude", "lon_commune": "Longitude", "lieu": "Lieu",
     "ventes": "Ventes étudiées", "adresse": "Rapprochées par adresse",
     "proximite": "Rapprochées par proximité", "ambigues": "Écartées (ambiguës)",

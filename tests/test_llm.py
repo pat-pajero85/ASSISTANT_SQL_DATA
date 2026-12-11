@@ -96,3 +96,9 @@ def test_prompt_demande_de_signaler_les_approximations():
 def test_prompt_prix_observe():
     p = construire_prompt("Q", "S", "G")
     assert "prix_etiquette" in p and "observé" in p
+
+
+
+def test_prompt_oriente_vers_les_tables_de_prix():
+    p = construire_prompt("Q", "S", "G")
+    assert "prix_type_bien" in p and "prix_annee" in p

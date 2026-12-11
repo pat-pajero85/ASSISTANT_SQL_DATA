@@ -93,6 +93,22 @@ DESCRIPTIONS = {
                      "ambigues": "Ventes écartées car plusieurs DPE possibles",
                      "sans_dpe": "Ventes sans DPE trouvé",
                      "taux_pct": "Taux de rapprochement (%) = (adresse + proximite) / ventes"}},
+    "prix_type_bien": {
+        "description": "Projet valeur verte : prix médian au m² et surface médiane de TOUTES les ventes de logements (DVF, juillet 2021 - décembre 2025), par département (code_departement 'Total' = Pays de la Loire) et type de bien. Table à utiliser pour « combien coûte une maison / un appartement » dans un département ou la région.",
+        "colonnes": {**_DEP,
+                     "type_bien": "'Maison' ou 'Appartement'",
+                     "prix_m2_median": "Prix médian au m² en € (vide si moins de 100 ventes)",
+                     "surface_mediane": "Surface habitable médiane en m²",
+                     "n_ventes": "Nombre de ventes",
+                     "affiche": "1 si publiable (au moins 100 ventes), 0 sinon"}},
+    "prix_annee": {
+        "description": "Projet valeur verte : prix médian au m² de toutes les ventes par département (code_departement 'Total' = Pays de la Loire), type de bien et année de vente, de 2021 à 2025. Attention : 2021 ne couvre que juillet à décembre.",
+        "colonnes": {**_DEP,
+                     "type_bien": "'Maison' ou 'Appartement'",
+                     "annee": "Année de vente (2021 à 2025, nombre entier)",
+                     "prix_m2_median": "Prix médian au m² en € (vide si moins de 100 ventes)",
+                     "n_ventes": "Nombre de ventes",
+                     "affiche": "1 si publiable (au moins 100 ventes), 0 sinon"}},
     "prix_etiquette": {
         "description": "Projet valeur verte : prix médian au m² OBSERVÉ des ventes reliées à leur DPE (2021-2025), par département (code_departement 'Total' = Pays de la Loire), type de bien et étiquette. Ce n'est pas un prix à caractéristiques égales : il mélange l'effet de l'étiquette avec ceux du lieu, de l'âge et de la taille du logement.",
         "colonnes": {**_DEP,
