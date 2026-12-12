@@ -3,7 +3,7 @@ name: Réveil de la démo
 
 on:
   schedule:
-    - cron: "17 */8 * * *"   # toutes les 8 heures (heure UTC)
+    - cron: "23 */8 * * *"   # toutes les 8 heures (heure UTC)
   workflow_dispatch:          # bouton « Run workflow » pour un lancement manuel
 
 jobs:
