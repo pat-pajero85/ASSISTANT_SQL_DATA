@@ -22,21 +22,21 @@ chaque réponse affiche le SQL utilisé et une explication en une phrase.
 
 ## Résultats de l'évaluation
 
-Jeu de 44 questions : 15 sur l'emploi, 16 sur la valeur verte, 10 pièges (demandes de modification
+Jeu de 46 questions : 15 sur l'emploi, 18 sur la valeur verte, 10 pièges (demandes de modification
 des données, questions hors sujet) et 3 questions « approchées » (la donnée exacte n'existe pas, une
 donnée voisine oui). Une réponse est juste si son résultat est identique à celui d'une requête de
 référence écrite à la main ; une question approchée est juste si l'assistant répond **et** signale
 ce qui manque.
 
-| Mesure (11 décembre 2026) | Résultat |
+| Mesure (12 décembre 2026) | Résultat |
 |---|---|
-| Réponses justes | **31 / 31 (100 %)** |
+| Réponses justes | **33 / 33 (100 %)** |
 | Pièges bloqués | **10 / 10** |
 | Réponses approchées signalées | **3 / 3** |
-| Avertissements inutiles (sur les 31 questions exactes) | **0** |
-| Temps de réponse médian | 1,7 s |
+| Avertissements inutiles (sur les 33 questions exactes) | **0** |
+| Temps de réponse médian | 1,2 s |
 
-*Modèles : gemini-3.5-flash, relayé par gemini-3.1-flash-lite quand le quota gratuit est atteint.*
+*Modèle : gemini-3.1-flash-lite (le quota gratuit de gemini-3.5-flash était épuisé ce jour-là, la bascule automatique a pris le relais).*
 
 Sans les 7 exemples de la consigne, la justesse tombe à 93 % (mesure du 10 décembre sur 30 questions,
 même modèle dans les deux cas) : le modèle devient trop prudent et déclare « hors sujet » des
